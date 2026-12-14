@@ -57,11 +57,20 @@ jobs:
       - name: Prepare SDK with Toolchain
         run: |
           ./compile_pkgs prepare compile_tools -t "${{ matrix.board }}"
-      - name: Build Package
+      - name: Build hostlog
         run: |
           cd ./build
           ./scripts/feeds install hostlog
           make package/hostlog/compile
+      # hostrecord needs Go 1.24 (go.mod). OpenWrt 24.10, the base of the hbk and
+      # hbl branches, ships Go 1.23, so this is expected to fail there. It is
+      # kept visible but does not fail the job. It should pass on hbd (25.12).
+      - name: Build hostrecord
+        continue-on-error: true
+        run: |
+          cd ./build
+          ./scripts/feeds install hostrecord
+          make package/hostrecord/compile
 
   build_packages:
     if: false

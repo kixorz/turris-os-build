@@ -1,13 +1,110 @@
+9.1.6
+-----
+
+📌 Updates
+  • knot-resolver: Update to version 5.7.9 - security fixes
+  • knot-resolver6: Update to version 6.5.1 - security and bug fixes
+  • pakon: Update to version 2.2.2 - fix crash on DHCP hosts
+  • reforis-*-plugin: Update to newer versions - update translations and updates of dependencies
+  • transmission: Update to version 4.1.5 - fixes CVE-2026-149681
+  • turris-auth: Update to version 1.4.0 - update translations and fixes
+  • turris-auth-rs: Update to version 0.2.2 - fixes
+  • turris-diagnostics: Update to version 19.0.1 - update translations
+  • turris-translations: Update to version 1.7.1 - update translations
+  • turris-webapps: Update to version 6.3.0 - add language entries for Estonian and Portuguese, update translations, fixes
+  • updater-ng: Update to version 70.2.2 - fix compatibility with newer libcurl versions
+
+🐛 Bug Fixes
+  • omnia-ng: Increase maximum number of file descriptors
+  • kernel: Backport fix for CVE-2026-139281 - from kernel v6.6.163
+
+📦️ Other Changes
+  • sfp: Add YV-XGSPON-Stick support
+  • treewide: Start using new rust implementation of turris-auth the turris-auth-rs
+  • packages: Fix Makefile's licenses inside them
+
+9.1.5
+-----
+
+📌 Updates
+  • omnia-ng: Backport patches from kernel 6.6.159 - fixes CVE-2026-98432
+  • openssh: Update to version 10.6._p2 - fixes sshole
+
+🐛 Bug Fixes
+  • ripe-atlas: Handle change of names in OpewWrt
+
+9.1.4
+-----
+
+🚀 New Features
+  • turris1x: Make available librespeed
+
+📌 Updates
+  • php8: Update to version 8.3.36 - fixes CVE-2026-109618 and CVE-2026-109619
+  • schnapps: Update to version 2.14.1 - fixes and improvements
+  • suricata: Update to version 8.0.7 - fixes many vulnerabilities
+
+🐛 Bug Fixes
+  • adguardhome: Properly mark configuration as conffile
+  • ca-certificates: blacklist "emSign ECC Root CA - G3" due to eMudhra intermediate CA being compromised
+
+📦️ Other Changes
+  • build: Remove old unused patches
+  • omnia-ng: Introduce new medkit for factory
+
+9.1.3
+-----
+
+📌 Updates
+  • pakon: Update to version 2.2.1
+
+🐛 Bug Fixes
+  • omnia-ng: Multiple fixes for SFPs
+
+9.1.2
+-----
+
+📌 Updates
+  • knot-resolver: Update to version 5.7.8
+  • knot-resolver6: Update to version 6.4.2
+  • unbound: Update to version 1.26.0 - fixes CVEs
+
+🐛 Bug Fixes
+  • reForis: Setting WPA3 for 6 GHz
+  • omnia-ng: Better Wi-Fi default setup
+
+9.1.1
+-----
+
+🚀 New Features
+  • omnia-ng: Install more offloading modules by default
+
+📌 Updates
+  • kernel: Update fixes CVE-2026-46242 ("Bad Epoll") local privilege escalation on Linux - backported also for Turris Omnia-NG
+  • transmission: Update to version 4.1.3 - bug fixes
+  • tor: Update to version 0.4.9.10
+
+🐛 Bug Fixes
+  • AdguardHome: Fix install script
+  • Turris MOX: Fix USB2 devices
+
 9.1.0
 -----
 
 🚀 New Features
   • omnia-ng: Updated kernel and acceleration modules
   • knot-resolver6: Run using the manager
+  • AdguardHome: Add webapps integration (installable via reForis)
 
 📌 Updates
-  • peacockr: Version 0.3.0 with more functions
+  • peacockr: Version 0.3.1 with more functions
+  • unbound: Update to version 1.25.1 - security updates
+  • knot-resolver6: Update to version 6.3.0
   • packages: Unfroze OpenWrt feeds -> many upstream updates
+  • kernel: Update includes fixes for Dirty Frag (CVE-2026-43284, CVE-2026-43500) - backported also for Turris Omnia-NG
+
+🐛 Bug Fixes
+  • omnia-ng: reworked minirainbow, made LEDs fully functional again
 
 9.0.6
 -----
