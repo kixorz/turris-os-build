@@ -36,7 +36,8 @@ RUN apt-get update && \
   unzip \
   uthash-dev \
   wget \
-  zlib1g-dev && \ 
+  zlib1g-dev \
+  zstd && \
   rm -rf /var/lib/apt/lists/*
 
 ## Compile custom library base64c required by updater-ng
