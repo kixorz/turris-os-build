@@ -49,19 +49,25 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     strategy:
+      fail-fast: false
       matrix:
         board: [mox, omnia, omnia-ng]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Prepare SDK with Toolchain
+      # Download the prebuilt host tools and cross toolchain published by Turris
+      # instead of compiling them (compiling host tools alone took 80 minutes).
+      # `compile_tools` only builds the host tools, so the cross toolchain that
+      # package/libs/toolchain needs was missing.
+      - name: Prepare SDK with prebuilt tools and toolchain
         run: |
-          ./compile_pkgs prepare compile_tools -t "${{ matrix.board }}"
+          ./compile_pkgs prepare prebuilt_tools prebuilt_toolchain -t "${{ matrix.board }}"
+      # The second make only runs after a failure, to print the real error.
       - name: Build hostlog
         run: |
           cd ./build
           ./scripts/feeds install hostlog
-          make package/hostlog/compile
+          make package/hostlog/compile || make package/hostlog/compile -j1 V=s
       # hostrecord needs Go 1.24 (go.mod). OpenWrt 24.10, the base of the hbk and
       # hbl branches, ships Go 1.23, so this is expected to fail there. It is
       # kept visible but does not fail the job. It should pass on hbd (25.12).
@@ -70,7 +76,7 @@ jobs:
         run: |
           cd ./build
           ./scripts/feeds install hostrecord
-          make package/hostrecord/compile
+          make package/hostrecord/compile || make package/hostrecord/compile -j1 V=s
 
   build_packages:
     if: false
