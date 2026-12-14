@@ -1,4 +1,4 @@
-FROM debian:bookworm
+FROM debian:trixie
 
 RUN apt-get update && \
   apt-get -y upgrade && \
@@ -30,7 +30,7 @@ RUN apt-get update && \
   make \
   pkg-config \
   python3 \
-  python3-distutils \
+  python3-setuptools \
   rsync \
   subversion \
   unzip \
