@@ -68,11 +68,9 @@ jobs:
           cd ./build
           ./scripts/feeds install hostlog
           make package/hostlog/compile || make package/hostlog/compile -j1 V=s
-      # hostrecord needs Go 1.24 (go.mod). OpenWrt 24.10, the base of the hbk and
-      # hbl branches, ships Go 1.23, so this is expected to fail there. It is
-      # kept visible but does not fail the job. It should pass on hbd (25.12).
+      # hostrecord 1.0.1 and later build with Go 1.23, which OpenWrt 24.10 (the
+      # base of the hbk and hbl branches) ships. 1.0.0 needed Go 1.24.
       - name: Build hostrecord
-        continue-on-error: true
         run: |
           cd ./build
           ./scripts/feeds install hostrecord
